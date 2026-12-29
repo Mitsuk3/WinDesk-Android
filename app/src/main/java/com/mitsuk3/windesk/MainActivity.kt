@@ -91,6 +91,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -1070,11 +1071,15 @@ private fun EdgeBrowser() {
             BasicTextField(address, { address = it }, Modifier.weight(1f).clip(RoundedCornerShape(15.dp)).background(Color(0xFF191A1F)).padding(horizontal = 10.dp, vertical = 7.dp), singleLine = true, textStyle = TextStyle(color = PrimaryText, fontSize = 10.sp))
             TextButton(onClick = { val target = when { address.startsWith("http://") || address.startsWith("https://") -> address; address.contains(".") && !address.contains(" ") -> "https://$address"; else -> "https://www.bing.com/search?q=" + Uri.encode(address) }; current = target; web?.loadUrl(target) }) { Text("Ir", fontSize = 9.sp) }
         }
-        AndroidView(Modifier.fillMaxSize(), factory = { ctx -> WebView(ctx).apply {
+        AndroidView(
+            factory = { ctx -> WebView(ctx).apply {
             settings.javaScriptEnabled = true; settings.domStorageEnabled = true; settings.safeBrowsingEnabled = true
             webViewClient = object : WebViewClient() { override fun onPageFinished(view: WebView?, url: String?) { if (!url.isNullOrBlank()) { current = url; address = url } } }
             webChromeClient = WebChromeClient(); loadUrl(current); web = this
-        } }, update = { web = it })
+        } },
+            modifier = Modifier.fillMaxSize(),
+            update = { web = it }
+        )
     }
 }
 
