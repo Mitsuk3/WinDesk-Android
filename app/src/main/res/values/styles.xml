@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.WinDesk" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#60A5FA</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#08111F</item>
+        <item name="android:navigationBarColor">#101725</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>
